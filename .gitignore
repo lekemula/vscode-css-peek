@@ -1,5 +1,5 @@
 .DS_Store
-out
+lib
 node_modules
 client/server
 tsconfig.tsbuildinfo

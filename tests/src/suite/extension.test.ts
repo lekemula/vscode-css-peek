@@ -3,8 +3,8 @@ import { before } from "mocha";
 import * as vscode from "vscode";
 import { TextDocument as ServerTextDocument } from "vscode-languageserver";
 
-import findSelector from "../../../server/out/core/findSelector";
-import { create } from "../../../server/out/logger";
+import findSelector from "../../../server/lib/core/findSelector";
+import { create } from "../../../server/lib/logger";
 
 suite("Extension Tests", () => {
   let document: vscode.TextDocument;

@@ -3,9 +3,12 @@
     "module": "commonjs",
     "target": "es2019",
     "lib": ["ES2019"],
-    "outDir": "out",
+    "outDir": "lib",
     "rootDir": "src",
     "sourceMap": true,
+    "moduleResolution": "node",
+    "noImplicitAny": false,
+    "esModuleInterop": true,
     "composite": true
   },
   "include": ["src"],

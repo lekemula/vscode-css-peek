@@ -30,10 +30,9 @@
     "workspace symbol"
   ],
   "engines": {
-    "vscode": "^1.33.0"
+    "coc": "^0.0.82"
   },
-  "main": "./client/out/extension",
-  "browser": "./client/out/extension",
+  "main": "./client/lib/extension.js",
   "publisher": "pranaygp",
   "bugs": {
     "url": "https://github.com/pranaygp/vscode-css-peek/issues"
@@ -46,10 +45,25 @@
     "workspaceContains:**/*.less"
   ],
   "contributes": {
+    "rootPatterns": [
+      { "filetype": "css" },
+      { "filetype": "scss" },
+      { "filetype": "sass" },
+      { "filetype": "less" }
+    ],
     "configuration": {
       "type": "object",
       "title": "CSS Peek",
       "properties": {
+        "cssPeek.trace.server": {
+          "type": "string",
+          "default": "off",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ]
+        },
         "cssPeek.enable": {
           "scope": "window",
           "type": "boolean",
@@ -136,6 +150,8 @@
     "prettier": "prettier './{server,client,tests}/**/*' -c",
     "lint": "yarn run eslint . --ext ts",
     "watch": "tsc -b -w",
+    "build": "tsc -b",
+    "prepare": "tsc -b",
     "test": "nyc node tests/out/runTest.js",
     "posttest": "nyc report --reporter=json && codecov -f coverage/*.json",
     "postinstall": "cd client && yarn && cd ../server && yarn && cd ../tests && yarn && cd .."
@@ -145,7 +161,9 @@
     "@types/node": "^14.0.24",
     "@typescript-eslint/eslint-plugin": "^5.61.0",
     "@typescript-eslint/parser": "^5.61.0",
+    "coc.nvim": "^0.0.83-next.9",
     "codecov": "^3.7.2",
+    "esbuild": "^0.21.5",
     "eslint": "^7.5.0",
     "mocha": "^8.3.2",
     "nyc": "^15.1.0",
