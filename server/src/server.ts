@@ -1,7 +1,6 @@
 "use strict";
-
 import fs = require("fs");
-import { minimatch } from "minimatch";
+import {minimatch} from "minimatch";
 import * as path from "path";
 import {
   createConnection,
@@ -12,9 +11,11 @@ import {
   Definition,
   InitializeParams,
   DidChangeConfigurationNotification,
+  HoverParams,
+  Hover,
 } from "vscode-languageserver/node";
-import { TextDocument } from "vscode-languageserver-textdocument";
-import { Uri, StylesheetMap, Selector } from "./types";
+import {TextDocument} from "vscode-languageserver-textdocument";
+import {Uri, StylesheetMap, Selector} from "./types";
 
 import findSelector from "./core/findSelector";
 import {
@@ -22,7 +23,7 @@ import {
   findDefinition,
   isLanguageServiceSupported,
 } from "./core/findDefinition";
-import { create } from "./logger";
+import {create} from "./logger";
 
 // Creates the LSP connection
 const connection = createConnection(ProposedFeatures.all);
@@ -91,6 +92,7 @@ documents.listen(connection);
 
 /* Server Initialization */
 connection.onInitialize((params) => {
+  debugger
   create(connection.console);
   const capabilities = params.capabilities;
 
@@ -186,7 +188,7 @@ documents.onDidClose((e) => {
 
 function setupInitialStyleMap(params: InitializeParams) {
   const styleFiles = params.initializationOptions.stylesheets;
-
+  debugger
   connection.console.log(
     `[Server(${process.pid}) ${path.basename(
       workspaceFolder
@@ -210,6 +212,7 @@ connection.onDefinition(
   async (
     textDocumentPositon: TextDocumentPositionParams
   ): Promise<Definition> => {
+    debugger
     const documentIdentifier = textDocumentPositon.textDocument;
     const position = textDocumentPositon.position;
 
@@ -229,7 +232,40 @@ connection.onDefinition(
   }
 );
 
-connection.onWorkspaceSymbol(({ query }) => {
+// connection.onHover(
+//   async (hoverParams: HoverParams): Promise<Hover> => {
+//     const documentIdentifier = hoverParams.textDocument;
+//     const position = hoverParams.position;
+
+//     const document = documents.get(documentIdentifier.uri);
+
+//     if (!document) {
+//       return null;
+//     }
+
+//     const settings = await getDocumentSettings(document.uri);
+
+//     const selector: Selector = findSelector(document, position, settings);
+//     if (!selector) {
+//       return null;
+//     }
+
+//     const symbols = findSymbols(selector, styleSheets);
+
+//     if (!symbols.length) {
+//       return null;
+//     }
+
+//     return {
+//       contents: symbols.map((symbol) => {
+//         const classDefinitionCode = symbol.tags.
+
+//       })
+//     }
+// )
+
+
+connection.onWorkspaceSymbol(({query}) => {
   if (query.length < 2) return [];
   const selectors: Selector[] = [
     {

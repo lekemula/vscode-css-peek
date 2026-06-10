@@ -1,0 +1,12 @@
+let g:netrw_dirhistmax  =10
+let g:netrw_dirhistcnt =9
+let g:netrw_dirhist_9='/Users/lekemula/Projects/solargraph/tmp'
+let g:netrw_dirhist_8='/Users/lekemula/Projects/loanlink-api/engines/email/app/services/email/nylas_v3/data_migration'
+let g:netrw_dirhist_7='/Users/lekemula/Projects/loanlink-api'
+let g:netrw_dirhist_6='/Users/lekemula/Projects/loanlink-api/engines/email/app/services/email/nylas_v3/data_migration'
+let g:netrw_dirhist_5='/Users/lekemula/Projects/loanlink-api'
+let g:netrw_dirhist_4='/Users/lekemula/Projects/loanlink-api/engines/email/app/services/email/nylas_v3/data_migration'
+let g:netrw_dirhist_3='/Users/lekemula/Projects/loanlink-api'
+let g:netrw_dirhist_2='/Users/lekemula/Projects/loanlink-api/engines/email/app/services/email/nylas_v3/data_migration'
+let g:netrw_dirhist_1='/Users/lekemula/Projects/loanlink-api/engines/email/app/workers/email/nylas_v3'
+let g:netrw_dirhist_0='/Users/lekemula/Projects/loanlink-api/engines/email/app/workers/email/nylas_v3/data_migration'

@@ -56,7 +56,7 @@ function getOuterMostWorkspaceFolder(folder: WorkspaceFolder): WorkspaceFolder {
   return folder;
 }
 
-export function activate(context: ExtensionContext): void {
+export async function activate(context: ExtensionContext): Promise<void> {
   context.logger.log('LEKE activate called');
   const module = context.asAbsolutePath(
     path.join("server", "lib", "server.js")
@@ -73,6 +73,7 @@ export function activate(context: ExtensionContext): void {
   >;
 
   function didOpenTextDocument(document: TextDocument): void {
+    debugger;
     try {
       const uri: Uri = Uri.parse(document.uri);
       if (
@@ -153,7 +154,7 @@ export function activate(context: ExtensionContext): void {
           );
 
           const debugOptions = {
-            execArgv: ["--nolazy", `--inspect=${6011 + clients.size}`],
+            execArgv: ["--nolazy", `--inspect-brk=6046`],
           };
           const serverOptions = {
             run: {module, transport: TransportKind.ipc},
@@ -209,8 +210,8 @@ export function activate(context: ExtensionContext): void {
   });
 }
 
-export function deactivate(): Thenable<void> {
-  const promises: Thenable<void>[] = [];
+export async function deactivate(): Promise<void> {
+  const promises: Promise<void>[] = [];
   if (defaultClient) {
     promises.push(defaultClient.stop());
   }
